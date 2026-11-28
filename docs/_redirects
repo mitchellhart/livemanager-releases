@@ -1,0 +1,3 @@
+# Existing song files take precedence over these reusable landing-page routes.
+/:username/:songID/ /share/index.html 200
+/:username/:songID /share/index.html 200

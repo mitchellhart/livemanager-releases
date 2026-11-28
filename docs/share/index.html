@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Shared song · LiveManager</title>
+  <meta name="description" content="Listen to music shared with you on LiveManager.">
+  <link rel="canonical" href="https://livemanager.app/share/">
+  <meta property="og:type" content="music.song">
+  <meta property="og:site_name" content="LiveManager">
+  <meta property="og:title" content="Shared song">
+  <meta property="og:description" content="Listen to music shared with you on LiveManager.">
+  <meta property="og:url" content="https://livemanager.app/share/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/assets/livemanager-logo.jpg">
+  <link rel="stylesheet" href="/share/player.css">
+  <script defer src="/share/song-data.js"></script>
+  <script defer src="/share/player.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="LiveManager home">
+      <img src="/assets/livemanager-logo.jpg" alt="" width="44" height="44">
+      <span>LiveManager</span>
+    </a>
+    <span class="header-label">A little music, shared.</span>
+  </header>
+  <main>
+    <article class="song" aria-labelledby="song-title" data-song-id="">
+      <div class="artwork" aria-hidden="true">
+        <div class="record"><div class="record-label"><span></span><span></span><span></span><span></span><span></span></div></div>
+        <span class="artwork-caption">Made to be heard.</span>
+      </div>
+      <div class="song-content">
+        <p class="eyebrow">Shared with you</p>
+        <h1 id="song-title">Shared song</h1>
+        <p class="artist" id="artist" hidden>@</p>
+        <p class="description" id="song-description" hidden></p>
+        <div class="player">
+          <audio id="audio" controls preload="metadata" aria-label="Listen to Shared song"></audio>
+          <div class="custom-player" id="custom-player" hidden>
+            <div class="playback-row">
+              <button class="play-button" id="play" type="button" aria-label="Play song" disabled>
+                <svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>
+                <svg id="pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm7 0h4v14h-4z"/></svg>
+              </button>
+              <div class="timeline">
+                <label class="sr-only" for="seek">Playback position</label>
+                <input id="seek" type="range" min="0" max="100" step="0.1" value="0" disabled aria-valuetext="0:00">
+                <div class="time"><span id="elapsed">0:00</span><span id="duration">—:—</span></div>
+              </div>
+            </div>
+          </div>
+          <p id="player-status" class="player-status" role="status">Songs appear here when someone shares them from LiveManager.</p>
+        </div>
+        <div class="song-actions">
+          <span class="listening-note">Listen right here. No app needed.</span>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <p>Good ideas deserve a listen.</p>
+    <a href="/">Organize your music with <strong>LiveManager</strong></a>
+  </footer>
+</body>
+</html>
