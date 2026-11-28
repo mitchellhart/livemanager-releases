@@ -37,7 +37,8 @@ share. It does not change the original audio. Relative asset URLs also work
 on a GitHub Pages project-domain mirror.
 
 Deploy the generated directory and `share` assets through this repository's
-existing deployment workflow. `livemanager.app` is hosted on Netlify; the
+existing deployment workflow. The Cloudflare Worker `livemanager-releases`
+is configured by the repository's root `wrangler.jsonc`; the
 repository also publishes a separate GitHub Pages mirror. The helper is an
 optional static publisher; native app shares use the CloudKit path below.
 All published audio is public to anyone with its URL. Removing a share means
@@ -46,9 +47,12 @@ or switching to an external URL, also remove any old copied `demo.*` files.
 
 ## App integration
 
-The live shell at `/share/` contains no sample audio. Netlify's `_redirects`
-serves it at `/<username>/<song-id>/` when a generated song page does not already
-exist. Static shares can supply `/<username>/<song-id>/song.json`:
+The live shell at `/share/` contains no sample audio. Cloudflare serves static
+assets first; `cloudflare/worker.mjs` serves the shell for missing
+`/<username>/<song-id>/` routes. Missing metadata and assets retain HTTP 404
+so the player can fall back to CloudKit. The original Netlify `_redirects`
+is retained for rollback and is excluded from Cloudflare's upload.
+Static shares can supply `/<username>/<song-id>/song.json`:
 
 ```json
 {
@@ -107,10 +111,36 @@ node share/build-shell.mjs
 ## Verify
 
 ```sh
-node --test share/*.test.mjs
+node --test share/*.test.mjs cloudflare/*.test.mjs
 python3 -m http.server 8000
 ```
 
 Open the generated `/username/song-id/` URL on the local server. Pages are real
 directories, so direct links and refreshes work on GitHub Pages without a
 custom 404 router or changes to the download page and update feed.
+
+## Cloudflare deployment
+
+The existing Worker is connected to `mitchellhart/livemanager-releases`,
+production branch `main`. Its root directory is `/`, its build command is
+empty, and its deploy command is `npx wrangler deploy`. Wrangler automatically
+runs `node docs/share/build-cloudflare.mjs` from the root configuration.
+That script stages the homepage, update feed, shared player, browser token
+configuration, fonts/images and generated static song pages in `docs/dist`.
+It excludes source files, tests and Netlify-specific redirects.
+
+For a local Cloudflare preview, run from the repository root:
+
+```sh
+npx wrangler dev
+```
+
+The shared player is available at `/share/` and at any valid song route.
+CloudKit playback requires the `https://livemanager.app` origin because the
+browser tokens are domain-restricted. Use the preview to verify layout,
+routing, asset content types and missing-metadata HTTP 404s. Verify actual
+song playback on the custom domain after attaching it to the Worker.
+
+Keep the existing Netlify site until the custom domain and real song playback
+have been verified on Cloudflare. The apps keep the same website URLs and
+CloudKit database, so a hosting migration requires no app rebuild or audio move.

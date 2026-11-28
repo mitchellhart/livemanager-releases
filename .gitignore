@@ -10,3 +10,6 @@ updates/old_updates/
 
 # Release notes (updates/*.html) are NOT ignored — they're the changelog
 # and are embedded into the appcast.
+
+# Local Cloudflare deployment state.
+/.wrangler/
