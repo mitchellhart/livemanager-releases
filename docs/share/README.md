@@ -38,9 +38,8 @@ on a GitHub Pages project-domain mirror.
 
 Deploy the generated directory and `share` assets through this repository's
 existing deployment workflow. `livemanager.app` is hosted on Netlify; the
-repository also publishes a separate GitHub Pages mirror. There is no server or upload endpoint here;
-the native app's current file-sharing action is not yet connected to this
-publisher. That integration must publish the audio/page before sharing the URL.
+repository also publishes a separate GitHub Pages mirror. The helper is an
+optional static publisher; native app shares use the CloudKit path below.
 All published audio is public to anyone with its URL. Removing a share means
 removing its generated directory and deploying again. If changing audio formats
 or switching to an external URL, also remove any old copied `demo.*` files.
@@ -49,7 +48,7 @@ or switching to an external URL, also remove any old copied `demo.*` files.
 
 The live shell at `/share/` contains no sample audio. Netlify's `_redirects`
 serves it at `/<username>/<song-id>/` when a generated song page does not already
-exist. It reads `/<username>/<song-id>/song.json`, then loads the audio URL:
+exist. Static shares can supply `/<username>/<song-id>/song.json`:
 
 ```json
 {
@@ -59,12 +58,45 @@ exist. It reads `/<username>/<song-id>/song.json`, then loads the audio URL:
 }
 ```
 
-The publishing helper also writes this metadata, and supports relative audio
-URLs such as `./demo.m4a`. App sharing must publish the audio and this metadata
-before sending its link. Upload storage and an authenticated upload endpoint
-remain part of the native app integration; the website does not create these.
-Until a song is published, its landing page explains that it is unavailable.
-Never send private library data or account credentials in song metadata.
+The publishing helper writes this metadata and supports relative audio URLs
+such as `./demo.m4a`.
+
+Mac and iOS share through `SongShareService` in the app repository. It saves
+the selected demo as a `CKAsset` in the `PublicSongShare` record type in
+`iCloud.com.superfort.LiveManager`'s **public** database. Only the song title,
+opaque username, song ID, file extension and update date accompany the audio.
+Private library records, notes, paths and ratings are not copied.
+
+The username is a 12-character digest of the container-scoped iCloud user ID;
+the raw account ID never appears in the URL. `Song.publicShareID` is created
+once and synced privately, so sharing again updates the same link. A Mac
+song's selected alternate bounce replaces the audio at that song's URL.
+
+When static metadata is absent, `song-data.js` looks up the public record
+named `song-<username>-<song-id>` through Apple's CloudKit Web Services API.
+It fetches a fresh asset download URL on each visit instead of storing an
+expiring asset URL in the shared link. Recipients need no iCloud sign-in.
+Development builds include `?environment=development`; normal links read
+Production. There is no developer management token or server signing key in
+the website or either app.
+
+`cloudkit-config.json` contains the domain-restricted **browser API tokens**:
+`apiToken` for Production and `developmentApiToken` for Development.
+The app checks that configuration before upload and verifies the published
+record through the same anonymous web lookup before presenting its share
+sheet. Until a song is published, its page shows an unavailable state.
+
+CloudKit setup requires an additive `PublicSongShare` record type with `title`,
+`username`, `songID`, and `fileExtension` as STRING, `audio` as ASSET, and
+`updatedAt` as TIMESTAMP. Grant READ to `_world`, CREATE to `_icloud`, and WRITE
+to `_creator`. Add the optional STRING field `CD_publicShareID` to `CD_Song`
+and promote the additive schema to Production before distributing the apps.
+Preserve existing fields, indexes and permissions when importing a schema.
+
+Shared audio remains published when a local song is deleted. To revoke a
+share, delete its exact `PublicSongShare` record in CloudKit Console. The app
+does not currently offer an unshare control. Never publish private library data
+or account credentials in a public record or in static song metadata.
 
 To regenerate the shell after editing `song-page.mjs`, run:
 
