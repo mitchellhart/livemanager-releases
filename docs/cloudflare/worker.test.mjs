@@ -2,6 +2,14 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from './worker.mjs';
 
+test('www song links redirect to the origin allowed by CloudKit', async () => {
+  const response = await worker.fetch(new Request('https://www.livemanager.app/user/song/?environment=development'), {
+    ASSETS: { fetch: () => { throw new Error('Redirect must happen before lookup'); } },
+  });
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get('Location'), 'https://livemanager.app/user/song/?environment=development');
+});
+
 async function route(path, method = 'GET') {
   let forwarded;
   const response = await worker.fetch(new Request(`https://livemanager.app${path}`, { method }), {

@@ -15,5 +15,15 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  "routes": [
+    {
+      "pattern": "livemanager.app/*",
+      "zone_name": "livemanager.app"
+    },
+    {
+      "pattern": "www.livemanager.app/*",
+      "zone_name": "livemanager.app"
+    }
+  ]
 }

@@ -141,6 +141,11 @@ browser tokens are domain-restricted. Use the preview to verify layout,
 routing, asset content types and missing-metadata HTTP 404s. Verify actual
 song playback on the custom domain after attaching it to the Worker.
 
+The production routes are `livemanager.app/*` and `www.livemanager.app/*` in
+the Cloudflare zone. Both hostnames use proxied DNS records; requests are
+served by the Worker and its asset binding without fetching a Netlify origin.
+Dynamic song links on `www` redirect to the apex domain allowed by CloudKit.
+
 Keep the existing Netlify site until the custom domain and real song playback
 have been verified on Cloudflare. The apps keep the same website URLs and
 CloudKit database, so a hosting migration requires no app rebuild or audio move.

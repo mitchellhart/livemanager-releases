@@ -5,6 +5,10 @@ const reserved = new Set(['assets', 'share', 'cloudflare', 'dist', 'scripts', 't
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === 'www.livemanager.app') {
+      url.hostname = 'livemanager.app';
+      return Response.redirect(url, 308);
+    }
     const match = url.pathname.match(songRoute);
     // Wrangler serves existing assets before invoking this handler. Only a
     // missing song route receives the shared player; missing JSON, scripts,
