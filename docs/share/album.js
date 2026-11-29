@@ -72,6 +72,8 @@ async function openAlbum() {
       element('album-play-label').textContent = playing ? 'Pause album' : 'Play album';
       element('play-icon').hidden = playing;
       element('pause-icon').hidden = !playing;
+      element('album-play-icon').hidden = playing;
+      element('album-pause-icon').hidden = !playing;
       element('previous').disabled = index < 0;
       element('next').disabled = player.find(1) < 0;
       element('seek').disabled = !ready;
@@ -97,7 +99,8 @@ async function openAlbum() {
     }
     audio.addEventListener('playing', () => { playbackFailed = false; update(); });
     audio.addEventListener('waiting', () => { if (!playbackFailed) status.textContent = 'Loading audio…'; });
-    for (const id of ['play', 'play-album']) element(id).addEventListener('click', () => { playbackFailed = false; void player.toggle(); });
+    element('play').addEventListener('click', () => { playbackFailed = false; void player.toggle(); });
+    element('play-album').addEventListener('click', () => { playbackFailed = false; void player.playAlbum(); });
     element('next').addEventListener('click', () => { playbackFailed = false; void player.next(); });
     element('previous').addEventListener('click', () => { playbackFailed = false; void player.previous(); });
     element('seek').addEventListener('input', () => { if (!element('seek').disabled) audio.currentTime = Number(element('seek').value); });

@@ -49,6 +49,14 @@ export class AlbumPlayer {
     if (this.selection === selection) this.changed();
   }
 
+  async playAlbum() {
+    if (this.index >= 0 && this.audio.ended && this.find(1) < 0) {
+      const first = this.tracks.findIndex((track) => track.audioURL);
+      if (first !== this.index) { await this.select(first); return; }
+    }
+    await this.toggle();
+  }
+
   async next() {
     const index = this.find(1);
     if (index >= 0) await this.select(index);

@@ -110,6 +110,8 @@ test('album playback uses one audio element and advances past unavailable tracks
   assert.equal(player.index, 2, 'The last song does not loop back unexpectedly');
   await player.select(1);
   assert.equal(player.index, 2, 'Unavailable songs cannot take over the player');
+  await player.playAlbum();
+  assert.equal(player.index, 0, 'Playing a finished album starts again from its first playable song');
 });
 
 test('previous restarts a song after three seconds, then returns to the preceding playable song', async () => {
