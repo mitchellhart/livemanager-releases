@@ -12,7 +12,7 @@ const songRecord = (songID, downloadURL = `https://audio.example.com/${songID}/\
   fields: { username: { value: username }, songID: { value: songID }, audio: { value: { downloadURL } }, fileExtension: { value: 'm4a' } },
 });
 
-async function fixture(manifest, { search = '', songs, artworkURL = 'https://audio.example.com/${f}', mutateAlbum } = {}) {
+async function fixture(manifest, { search = '', songs, artworkURL = 'https://audio.example.com/${f}', mutateAlbum, onUpdate, audioLookup } = {}) {
   const requests = [];
   const album = { recordType: 'PublicAlbumShare', recordName: `album-${username}-${albumID}`,
     fields: { title: { value: '<My album>' }, username: { value: username }, albumID: { value: albumID },
@@ -24,10 +24,44 @@ async function fixture(manifest, { search = '', songs, artworkURL = 'https://aud
       containerIdentifier: 'iCloud.com.superfort.LiveManager', apiToken: 'production-token', developmentApiToken: 'development-token' }) };
     const { records } = JSON.parse(options.body);
     if (records[0].recordName.startsWith('album-')) return { ok: true, json: async () => ({ records: [album] }) };
+    if (audioLookup) return audioLookup(records);
     return { ok: true, json: async () => ({ records: songs ?? records.map(({ recordName }) => songRecord(recordName.slice(`song-${username}-`.length))).reverse() }) };
   };
-  return { result: await loadAlbum({ pathname: path, search, fetcher }), requests };
+  return { result: await loadAlbum({ pathname: path, search, fetcher, onUpdate }), requests };
 }
+
+test('song titles and artwork are delivered before any audio lookup finishes', async () => {
+  let release;
+  let started;
+  const waiting = new Promise((resolve) => { started = resolve; });
+  const snapshots = [];
+  const pending = fixture([track('first'), track('later', false)], {
+    onUpdate: (album) => snapshots.push({ title: album.title, art: album.artworkURL, loading: album.audioLoading,
+      songs: album.tracks.map((track) => track.title) }),
+    audioLookup: () => { started(); return new Promise((resolve) => { release = resolve; }); },
+  });
+  await waiting;
+  assert.deepEqual(snapshots, [{ title: '<My album>', art: 'https://audio.example.com/cover.jpg', loading: true,
+    songs: ['Song first', 'Song later'] }]);
+  release({ ok: true, json: async () => ({ records: [songRecord('first')] }) });
+  const { result } = await pending;
+  assert.equal(result.audioLoading, false);
+  assert.equal(result.tracks[0].audioStatus, 'ready');
+});
+
+test('failed audio batches preserve the song list and other playable tracks', async () => {
+  const snapshots = [];
+  let batch = 0;
+  const { result } = await fixture(Array.from({ length: 101 }, (_, index) => track(`track-${index}`)), {
+    onUpdate: (album) => snapshots.push(album.tracks.length),
+    audioLookup: () => ++batch === 1 ? Promise.reject(new Error('Network interrupted'))
+      : { ok: true, json: async () => ({ records: [songRecord('track-100')] }) },
+  });
+  assert.ok(snapshots.every((count) => count === 101));
+  assert.equal(result.audioLoading, false);
+  assert.equal(result.tracks[0].audioStatus, 'error');
+  assert.equal(result.tracks[100].audioStatus, 'ready');
+});
 
 test('album links have their own route and reject malformed IDs', () => {
   assert.deepEqual(albumRoute(path), { username, albumID });
@@ -76,6 +110,10 @@ test('malformed manifests and album identity mismatches fail closed', async () =
   }
   await assert.rejects(fixture([track('a')], { mutateAlbum: (album) => { album.fields.albumID.value = 'other'; } }));
   await assert.rejects(fixture([track('a')], { mutateAlbum: (album) => { album.recordType = 'CD_Album'; } }));
+  for (const code of ['NOT_FOUND', 'UNKNOWN_ITEM']) {
+    await assert.rejects(fixture([track('a')], { mutateAlbum: (album) => { album.serverErrorCode = code; } }),
+      { code: 'ALBUM_NOT_FOUND' });
+  }
 });
 
 class Audio {

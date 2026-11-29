@@ -105,7 +105,11 @@ or account credentials in a public record or in static song metadata.
 ## Album sharing
 
 Open an album in either app and choose **Share Album** in the toolbar. The
-publisher includes the complete album in track order, independent of search
+Mac album context menu also offers **Share Album**. The app opens a modal with
+the album cover when present, publishing progress, and the finished selectable
+link. **Copy Link** leaves a visible confirmation in the modal until it closes.
+Use **Open Album Page** to view the published album. The publisher includes
+the complete album in track order, independent of search
 text, filters or selected songs. The album's default demos are published
 through the same `PublicSongShare` service as individual song shares. Songs
 without demos remain in the list with playback disabled; a demo that exists
@@ -128,7 +132,11 @@ Production before distributing app builds.
 
 The web player looks up the exact album record and its listed public song
 records, fetching fresh asset URLs on every visit. It preserves unavailable
-tracks and uses one audio element for individual playback, pause/resume,
+tracks and displays the complete song list before audio lookups finish. A
+failed audio batch affects those demos without hiding the album's other songs.
+Network failures offer a retry; deleted album records show an unavailable state
+instead of suggesting that publishing is still in progress. The player
+uses one audio element for individual playback, pause/resume,
 seeking, previous/next, and automatic advancement to the next playable song.
 Artwork is optional and falls back to the site's record illustration if absent
 or unavailable. The publisher currently supports up to 1,000 songs per album.
