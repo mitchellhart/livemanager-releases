@@ -33,7 +33,12 @@
           <h1 id="album-title">Shared album</h1>
           <p class="artist" id="artist" hidden></p>
           <p class="album-count" id="album-count"></p>
-          <button id="play-album" class="album-play" type="button" disabled aria-label="Play album"><svg id="album-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 13 8-13 8z"/></svg><svg id="album-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm7 0h4v14h-4z"/></svg><span id="album-play-label">Play album</span></button>
+          <div class="album-actions">
+            <button id="play-album" class="album-play" type="button" disabled aria-label="Play album"><svg id="album-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 13 8-13 8z"/></svg><svg id="album-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm7 0h4v14h-4z"/></svg><span id="album-play-label">Play album</span></button>
+            <button id="copy-link" class="copy-link" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg><span id="copy-label">Copy link</span></button>
+          </div>
+          <p id="copy-status" class="sr-only" role="status"></p>
+          <div id="copy-fallback" class="copy-fallback" hidden><label for="album-link">Album link</label><input id="album-link" type="url" readonly><p>Select this link and copy it to share the album.</p></div>
           <p class="player-status" id="album-status" role="status">Albums appear here when someone shares them from LiveManager.</p>
           <noscript><p>Enable JavaScript to load this shared album and listen to its songs.</p></noscript>
         </div>

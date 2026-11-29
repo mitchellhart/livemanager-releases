@@ -20,6 +20,33 @@ async function openAlbum() {
     document.title = `${album.title} · @${album.username} · LiveManager`;
     const available = album.tracks.filter((track) => track.audioURL).length;
     element('album-count').textContent = `${album.tracks.length} ${album.tracks.length === 1 ? 'song' : 'songs'}`;
+    const shareURL = new URL(`https://livemanager.app/${album.username}/album/${album.albumID}/`);
+    if (new URLSearchParams(location.search).get('environment') === 'development') shareURL.searchParams.set('environment', 'development');
+    const copyButton = element('copy-link');
+    copyButton.hidden = false;
+    let copyReset;
+    copyButton.addEventListener('click', async () => {
+      copyButton.disabled = true;
+      clearTimeout(copyReset);
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(shareURL.href);
+        element('copy-label').textContent = 'Link copied';
+        element('copy-status').textContent = 'Album link copied.';
+        element('copy-fallback').hidden = true;
+        copyReset = setTimeout(() => { element('copy-label').textContent = 'Copy link'; }, 2500);
+      } catch {
+        element('copy-label').textContent = 'Copy link';
+        element('copy-status').textContent = 'Select the album link below and copy it.';
+        element('copy-fallback').hidden = false;
+        const input = element('album-link');
+        input.value = shareURL.href;
+        input.focus();
+        input.select();
+      } finally {
+        copyButton.disabled = false;
+      }
+    });
     if (album.artworkURL) {
       const cover = element('album-cover');
       cover.alt = `Cover art for ${album.title}`;
