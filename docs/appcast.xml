@@ -3,6 +3,33 @@
     <channel>
         <title>LiveManager</title>
         <item>
+            <title>1.10</title>
+            <pubDate>Sat, 28 Nov 2026 17:02:20 -0800</pubDate>
+            <sparkle:version>2611281701</sparkle:version>
+            <sparkle:shortVersionString>1.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h2>LiveManager 1.10</h2>
+
+<p>Share songs and whole albums with a web link.</p>
+
+<ul>
+  <li><strong>Share an album.</strong> Right-click an album or use its Share Album toolbar button to share all its songs in track order, with cover art when available.</li>
+  <li><strong>Listen in the browser.</strong> Recipients can play songs individually or listen through the album, without installing LiveManager.</li>
+  <li><strong>A clearer sharing window.</strong> Review the album cover and link, copy the link with a lasting confirmation, or open the published album page.</li>
+  <li><strong>Share individual demos.</strong> The song details Share button now creates a playable website link.</li>
+  <li>Album pages show the song list while audio loads, and clearly identify unavailable demos or deleted shares.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/mitchellhart/livemanager-releases/releases/download/updates/LiveManager-1.10.zip" length="4812047" type="application/octet-stream" sparkle:edSignature="ktHQ0kIyyYw40Y2NJfWNOxZkYiw10wq85/wwSyrXNyzM7pt5GI3AeJlgB8vWyNAqA3GpqPJsH4/dTihDqosADg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/mitchellhart/livemanager-releases/releases/download/updates/LiveManager2611281701-2611180901.delta" sparkle:deltaFrom="2611180901" length="402830" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="XjUBKflpWa8YU6gi42h+zjZgqtpHeFa4rn4ixZvBK3cO+M7b2JEaSOIcYeRONRJMqTtP7BpgXz9p4+CDWrheBQ=="/>
+                <enclosure url="https://github.com/mitchellhart/livemanager-releases/releases/download/updates/LiveManager2611281701-2610181712.delta" sparkle:deltaFrom="2610181712" length="534926" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="QjDTvesmmpYbKGxyLatmIhFMJ8lvGWlHcbqdj41HWx+6MhneJoESwGAqx13jxdCT1Rp3BWdBPzMtfqo/+MCZCA=="/>
+                <enclosure url="https://github.com/mitchellhart/livemanager-releases/releases/download/updates/LiveManager2611281701-2608301237.delta" sparkle:deltaFrom="2608301237" length="2148270" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="gTuv3f7lHk6NLS+ycyMQV27Bk/TJbIT/2OVI9tSr9YIiYxVAwzdjJde9sOIHU3cLWijfs3GP2Ebfd0w7NdVMBw=="/>
+                <enclosure url="https://github.com/mitchellhart/livemanager-releases/releases/download/updates/LiveManager2611281701-2608042336.delta" sparkle:deltaFrom="2608042336" length="2181442" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="+/iSg11AIN8LR3gVVpUek3qkZxPRRNPu92goYKaAoj5thbrGlpZFPP7nYBhvNeIT3rLcCcbvywk3WzYXS2wgBA=="/>
+                <enclosure url="https://github.com/mitchellhart/livemanager-releases/releases/download/updates/LiveManager2611281701-2608032320.delta" sparkle:deltaFrom="2608032320" length="2183694" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977840" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="PQsth6p9/wlaLgFksop9Ocyopz3A+n2oqebbLgXeuhKpNsvplsn+1BJnigQ/G/vWGlAhxCELbch9JLmCDMlJCQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.9</title>
             <pubDate>Wed, 18 Nov 2026 09:03:31 -0800</pubDate>
             <sparkle:version>2611180901</sparkle:version>
