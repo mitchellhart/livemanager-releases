@@ -30,6 +30,17 @@ test('shared song URLs serve the player while retaining the environment query', 
   }
 });
 
+test('album URLs serve the album shell and keep missing album assets as 404s', async () => {
+  for (const path of ['/user/album/id', '/user/album/id/']) {
+    const result = await route(`${path}?environment=development`);
+    assert.equal(result.url.pathname, '/share/album/');
+    assert.equal(result.url.search, '?environment=development');
+  }
+  for (const path of ['/user/album/id/album.json', '/share/album/missing', '/user/album/id/cover.jpg']) {
+    assert.equal((await route(path)).url.pathname, path);
+  }
+});
+
 test('asset and metadata requests are never rewritten into song pages', async () => {
   for (const path of ['/', '/share/', '/share/player.css', '/share/player.js', '/share/cloudkit-config.json',
     '/assets/site-image.png', '/assets/fonts/PPObjectSans-Bold.ttf', '/appcast.xml',

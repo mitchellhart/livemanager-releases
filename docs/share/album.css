@@ -1,0 +1,47 @@
+main.album-main { display: block; padding-top: 2.5rem; }
+.album { width: min(100%, 960px); margin: 0 auto; }
+.album-header { display: grid; grid-template-columns: 260px 1fr; align-items: center; gap: 2.8rem; margin-bottom: 3rem; }
+.album-art { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 16px; border: 1px solid #ffffff12; box-shadow: 0 20px 60px #0005; }
+.album-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.album-art .artwork { min-height: 0; height: 100%; }
+.album-art .record { width: 82%; }
+.album-info { min-width: 0; }
+.album-info .eyebrow { margin-bottom: 1rem; }
+.album-info h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+.album-count { margin: 1rem 0 1.5rem; color: #a8aeba; font-size: .875rem; }
+.album-play { border: 0; border-radius: 30px; padding: .95rem 1.5rem; background: #70bced; color: #08141c; display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; }
+.album-play svg { width: 18px; height: 18px; fill: currentColor; }
+.album-play:hover { background: #a0d7fa; }.album-play:disabled { opacity: .45; cursor: default; }
+.album-info .player-status { max-width: 34rem; }
+.track-section h2 { font-size: .875rem; font-weight: 400; color: #a8aeba; margin: 0 0 1rem; }
+.tracks { padding: 0; margin: 0; list-style: none; border-top: 1px solid #292c32; }
+.tracks li { border-bottom: 1px solid #292c32; }
+.track { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 1.1rem; align-items: center; width: 100%; padding: 1.2rem 1rem; min-height: 66px; background: transparent; border: 0; color: #f1f1f3; text-align: left; border-radius: 8px; }
+.track:hover { background: #141b23; }.track[data-current] { background: #142430; color: #8dd2ff; }
+.track:disabled { cursor: default; color: #898e99; }.track:disabled:hover { background: transparent; }
+.track-number { color: #8b94a1; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.track[data-current] .track-number { color: #8dd2ff; }
+.track-title { overflow-wrap: anywhere; line-height: 1.4; }
+.track-duration { color: #9ea6b3; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.album-player { padding: 1.6rem 1.8rem; border: 1px solid #292c32; border-radius: 16px; background: #111318; margin-top: 2rem; }
+.now-playing { margin: 0 0 .45rem; line-height: 1.4; overflow-wrap: anywhere; font-weight: 700; }
+.player-caption { color: #9ea6b3; font-size: .875rem; margin: 0 0 1rem; }
+.album-controls { display: flex; align-items: center; gap: .75rem; }
+.skip-button { display: grid; place-items: center; width: 36px; height: 44px; flex-shrink: 0; padding: 6px; border: 0; border-radius: 6px; background: transparent; color: #c1c9d5; }
+.skip-button svg { width: 22px; height: 22px; fill: currentColor; }
+.skip-button:hover { background: #ffffff0b; }.skip-button:disabled { opacity: .35; cursor: default; }
+.album-controls .play-button { width: 48px; height: 48px; flex-basis: 48px; }
+.album-controls .timeline { padding-top: .8rem; margin-left: .5rem; }
+@media (max-width: 680px) {
+  main.album-main { padding-top: 1.5rem; }
+  .album { max-width: 480px; }
+  .album-header { grid-template-columns: 1fr; gap: 1.8rem; margin-bottom: 2rem; }
+  .album-art { width: min(76%, 280px); justify-self: center; }
+  .album-info h1 { font-size: 2.4rem; }
+  .album-count { margin: .8rem 0 1.3rem; }
+  .track { gap: .6rem; padding: 1rem .4rem; grid-template-columns: 1.6rem minmax(0, 1fr) auto; }
+  .track-duration { max-width: 6.6rem; text-align: right; }
+  .album-player { padding: 1.3rem 1rem; }
+  .album-controls { flex-wrap: wrap; justify-content: center; }
+  .album-controls .timeline { flex-basis: 100%; margin: .5rem 0 0; padding: 0; }
+}

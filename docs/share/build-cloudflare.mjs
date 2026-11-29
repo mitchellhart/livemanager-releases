@@ -6,11 +6,13 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, 'share'), { recursive: true });
+await mkdir(path.join(output, 'share/album'), { recursive: true });
 
 // Publish browser assets only. Netlify's broad _redirects rules must not be
 // parsed by Cloudflare, where they would also rewrite matching asset URLs.
 for (const file of ['index.html', 'appcast.xml', 'share/index.html', 'share/player.css',
-  'share/player.js', 'share/song-data.js', 'share/cloudkit-config.json']) {
+  'share/player.js', 'share/song-data.js', 'share/cloudkit-config.json',
+  'share/album/index.html', 'share/album.css', 'share/album.js', 'share/album-data.mjs', 'share/album-player.mjs']) {
   await cp(path.join(root, file), path.join(output, file));
 }
 await cp(path.join(root, 'assets'), path.join(output, 'assets'), {

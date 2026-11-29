@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Shared album · LiveManager</title>
+  <meta name="description" content="An album shared with you on LiveManager. Listen to every song, all in one place.">
+  <meta property="og:type" content="music.album">
+  <meta property="og:site_name" content="LiveManager">
+  <meta property="og:title" content="Shared album">
+  <meta property="og:description" content="An album shared with you. Listen to every song, all in one place.">
+  <link rel="icon" href="/assets/livemanager-logo.jpg">
+  <link rel="stylesheet" href="/share/player.css">
+  <link rel="stylesheet" href="/share/album.css">
+  <script type="module" src="/share/album.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="LiveManager home"><img src="/assets/livemanager-logo.jpg" alt="" width="44" height="44"><span>LiveManager</span></a>
+    <span class="header-label">A little music, shared.</span>
+  </header>
+  <main class="album-main">
+    <article class="album" aria-labelledby="album-title">
+      <header class="album-header">
+        <div class="album-art">
+          <img id="album-cover" alt="" hidden>
+          <div class="artwork" id="cover-fallback" aria-hidden="true"><div class="record"><div class="record-label"><span></span><span></span><span></span><span></span><span></span></div></div></div>
+        </div>
+        <div class="album-info">
+          <p class="eyebrow">An album, shared with you.</p>
+          <h1 id="album-title">Shared album</h1>
+          <p class="artist" id="artist" hidden></p>
+          <p class="album-count" id="album-count"></p>
+          <button id="play-album" class="album-play" type="button" disabled aria-label="Play album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 13 8-13 8z"/></svg><span id="album-play-label">Play album</span></button>
+          <p class="player-status" id="album-status" role="status">Albums appear here when someone shares them from LiveManager.</p>
+          <noscript><p>Enable JavaScript to load this shared album and listen to its songs.</p></noscript>
+        </div>
+      </header>
+      <section id="track-section" class="track-section" aria-labelledby="tracks-heading" hidden>
+        <h2 id="tracks-heading">The songs</h2>
+        <ol id="tracks" class="tracks"></ol>
+      </section>
+      <section class="album-player" id="album-player" aria-label="Album player" hidden>
+        <p class="now-playing" id="now-playing">Choose a song</p>
+        <p class="player-caption" id="player-caption">Listen right here. No app needed.</p>
+        <audio id="audio" preload="metadata"></audio>
+        <div class="album-controls">
+          <button class="skip-button" id="previous" type="button" aria-label="Previous song" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zm14 0L9 12l10 7z"/></svg></button>
+          <button class="play-button" id="play" type="button" aria-label="Play album" disabled><svg id="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg><svg id="pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M7 5h4v14H7zm7 0h4v14h-4z"/></svg></button>
+          <button class="skip-button" id="next" type="button" aria-label="Next song" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM5 5l10 7-10 7z"/></svg></button>
+          <div class="timeline"><label class="sr-only" for="seek">Playback position</label><input id="seek" type="range" min="0" max="100" step="0.1" value="0" disabled aria-valuetext="0:00"><div class="time"><span id="elapsed">0:00</span><span id="duration">—:—</span></div></div>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer><p>Good ideas deserve a listen.</p><a href="/">Organize your music with <strong>LiveManager</strong></a></footer>
+</body>
+</html>

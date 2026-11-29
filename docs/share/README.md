@@ -102,6 +102,37 @@ share, delete its exact `PublicSongShare` record in CloudKit Console. The app
 does not currently offer an unshare control. Never publish private library data
 or account credentials in a public record or in static song metadata.
 
+## Album sharing
+
+Open an album in either app and choose **Share Album** in the toolbar. The
+publisher includes the complete album in track order, independent of search
+text, filters or selected songs. The album's default demos are published
+through the same `PublicSongShare` service as individual song shares. Songs
+without demos remain in the list with playback disabled; a demo that exists
+but is unavailable on the current device stops publishing with an error.
+
+Album links use `https://livemanager.app/<username>/album/<album-id>/`.
+`Album.publicShareID` is optional and privately synced, so re-sharing keeps the
+same link. The manifest is published after the demos and replaces the previous
+track order and membership. Re-sharing also updates the cover, or removes the
+public cover when the album no longer has artwork. Already published song
+records remain available through their existing individual links.
+
+`PublicAlbumShare` contains `title`, `username`, `albumID`, and `tracks` as
+STRING, optional `artwork` as ASSET, and `updatedAt` as TIMESTAMP. `tracks` is a
+JSON array of song IDs, display titles, demo availability and optional duration.
+It contains no private library paths, notes, tags, ratings or account IDs.
+Grant READ to `_world`, CREATE to `_icloud`, and WRITE to `_creator`. Add
+`CD_Album.CD_publicShareID` as optional STRING and promote both additions to
+Production before distributing app builds.
+
+The web player looks up the exact album record and its listed public song
+records, fetching fresh asset URLs on every visit. It preserves unavailable
+tracks and uses one audio element for individual playback, pause/resume,
+seeking, previous/next, and automatic advancement to the next playable song.
+Artwork is optional and falls back to the site's record illustration if absent
+or unavailable. The publisher currently supports up to 1,000 songs per album.
+
 To regenerate the shell after editing `song-page.mjs`, run:
 
 ```sh
